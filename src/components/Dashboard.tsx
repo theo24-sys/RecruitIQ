@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Job, Candidate, TenantConfig } from "../types";
 import { UserCheck, Briefcase, Plus, Sparkles, Filter, CheckCircle, Search, Info, Trash2, ArrowUpRight, Scale, AlertCircle, ChevronRight } from "lucide-react";
 import PricingBenefits from "./PricingBenefits";
+import RecruitmentMetrics from "./RecruitmentMetrics";
 
 interface DashboardProps {
   tenant: TenantConfig;
@@ -21,7 +22,7 @@ export default function Dashboard({
   onNavigateToTab
 }: DashboardProps) {
   // Navigation & filtering states
-  const [activeTab, setActiveTab] = useState<"candidates" | "jobs-manager" | "email-dispatches" | "pricing">("candidates");
+  const [activeTab, setActiveTab] = useState<"candidates" | "jobs-manager" | "email-dispatches" | "pricing" | "metrics">("candidates");
   const [selectedJobIdFilter, setSelectedJobIdFilter] = useState<string>("all");
   const [selectedStatusFilter, setSelectedStatusFilter] = useState<string>("all");
   const [queryName, setQueryName] = useState("");
@@ -373,6 +374,16 @@ export default function Dashboard({
             }`}
           >
             Email Alerts Log ({recruiterAlerts.length})
+          </button>
+          <button
+            onClick={() => setActiveTab("metrics")}
+            className={`pb-3 text-sm font-semibold tracking-tight transition-all border-b-2 ${
+              activeTab === "metrics"
+                ? "border-indigo-600 text-indigo-600 font-bold"
+                : "border-transparent text-slate-500 hover:text-slate-800"
+            }`}
+          >
+            📊 Funnel Metrics
           </button>
           <button
             onClick={() => setActiveTab("pricing")}
@@ -887,6 +898,11 @@ export default function Dashboard({
             </div>
           </div>
         </div>
+      ) : activeTab === "metrics" ? (
+        <RecruitmentMetrics 
+          candidates={candidates}
+          jobs={jobs}
+        />
       ) : activeTab === "pricing" ? (
         <PricingBenefits 
           tenant={tenant}

@@ -5,7 +5,7 @@ import {
   Briefcase, Users, Star, ArrowRight, ShieldCheck, Cpu, 
   Sparkles, Zap, Award, CheckCircle2, FileText, ArrowUpRight, Check, 
   BookOpen, GraduationCap, TrendingUp, Search, Lock, Landmark, Flame, Compass, Settings,
-  Phone, Mail, MapPin, MessageSquare, ShieldAlert, Building2, Send
+  Phone, Mail, MapPin, MessageSquare, ShieldAlert, Building2, Send, ChevronDown, ChevronUp, Quote, HelpCircle
 } from "lucide-react";
 
 interface CareerPortalLandingProps {
@@ -26,6 +26,7 @@ export default function CareerPortalLanding({
   
   // Outer Home switcher State
   const [homeTab, setHomeTab] = useState<"home" | "about" | "pricing" | "contact">("home");
+  const [activeFaqIndex, setActiveFaqIndex] = useState<number | null>(null);
 
   // Interactive Live CV Optimizer State
   const [testCvText, setTestCvText] = useState("");
@@ -932,6 +933,159 @@ export default function CareerPortalLanding({
                 ))}
               </div>
             )}
+          </section>
+
+          {/* 🌟 TRUSTED BY KENYAN INNOVATORS SECTION */}
+          <section className="space-y-8 pt-8 border-t border-slate-100 font-sans">
+            <div className="text-center space-y-2">
+              <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full text-[10px] uppercase font-mono font-bold text-amber-700">
+                <Star size={11} className="fill-amber-500 text-amber-500" /> Authorized Local Traction Cases
+              </div>
+              <h3 className="text-2xl font-black text-blue-950 tracking-tight">Trusted by Kenyan Innovators</h3>
+              <p className="text-xs text-slate-500 max-w-2xl mx-auto">
+                Discover how leading technological and logistics organizations in Nairobi use RecruitIQ's cognitive parities to safeguard digital compliance and hire talent.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              
+              {/* Testimonial 1 */}
+              <div className="bg-white border-2 border-slate-100 hover:border-[#D4AF37] p-5 rounded-2xl shadow-2xs transition-all duration-300 relative space-y-4 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-0.5 text-[#D4AF37]">
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed italic font-light">
+                    "The multi-tenant architecture and anti-CV fraud checkpoints in RecruitIQ saved our HR panel over 120 hours in the first three weeks of recruitment sprints. Robust and regulatory-sound."
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 pt-3 border-t border-slate-100 font-sans">
+                  <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center font-bold text-blue-700 shrink-0 select-none">TO</div>
+                  <div>
+                    <strong className="text-xs block text-slate-800 font-bold">Timothy Ouma</strong>
+                    <span className="text-[10px] text-slate-400 block font-mono">DevOps, Morggy Tech</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Testimonial 2 */}
+              <div className="bg-white border-2 border-slate-100 hover:border-[#D4AF37] p-5 rounded-2xl shadow-2xs transition-all duration-300 relative space-y-4 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-0.5 text-[#D4AF37]">
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed italic font-light">
+                    "Lipa Na M-Pesa automated subscription setups are highly convenient. We managed 3 concurrent department drafts flawlessly with zero administrative bottlenecks and complete local compliance."
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 pt-3 border-t border-slate-100 font-sans">
+                  <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center font-bold text-amber-700 shrink-0 select-none">AY</div>
+                  <div>
+                    <strong className="text-xs block text-slate-800 font-bold">Amina Yusuf</strong>
+                    <span className="text-[10px] text-slate-400 block font-mono">HR Dir, Safiri Logistics</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Testimonial 3 */}
+              <div className="bg-white border-2 border-slate-100 hover:border-[#D4AF37] p-5 rounded-2xl shadow-2xs transition-all duration-300 relative space-y-4 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-0.5 text-[#D4AF37]">
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                    <Star size={14} className="fill-current" />
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed italic font-light">
+                    "An absolute game-changer for KDPA/ODPC compliance checking. Seamless candidate deletion compliance safeguards and no stressful automated auto-reject black-boxes."
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 pt-3 border-t border-slate-100 font-sans">
+                  <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-emerald-700 shrink-0 select-none">GK</div>
+                  <div>
+                    <strong className="text-xs block text-slate-800 font-bold">George Kamau</strong>
+                    <span className="text-[10px] text-slate-400 block font-mono">CCO, Boma Housing</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          {/* 📬 FAQ ACCORDION ADVISORY SECTION */}
+          <section className="space-y-8 pt-8 border-t border-slate-100 font-sans">
+            <div className="text-center space-y-2">
+              <span className="text-xs font-bold font-mono text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full uppercase tracking-wider">
+                Support Mitigation Desk
+              </span>
+              <h3 className="text-2xl font-black text-blue-950 tracking-tight">Sovereign FAQ & Operations Advisory</h3>
+              <p className="text-xs text-slate-500 max-w-2xl mx-auto">
+                Detailed information regarding tenant isolation, applicant billing immunity, technical verification blitz criteria, and Section 40 data deletion mechanisms.
+              </p>
+            </div>
+
+            <div className="max-w-3xl mx-auto space-y-3">
+              {[
+                {
+                  q: "How is tenant separation and applicant isolation maintained on RecruitIQ?",
+                  a: "RecruitIQ uses secure, isolated multi-tenant data tags. Each company operates in its own sandboxed subdomain. No candidate files, AI logs, or criteria configurations are ever leaked or shared across organizations."
+                },
+                {
+                  q: "Is RecruitIQ always 100% free for job seekers?",
+                  a: "Yes, unconditionally. Job seekers can create profiles, take the tech verification blitz screening, and submit resumes totally free. There are absolutely no hidden micro-fees, premium seeker tiers, or digital costs."
+                },
+                {
+                  q: "How does the Anti-CV Fraud Technical Verification Blitz work?",
+                  a: "When candidates apply, they are invited to complete an interactive 3-question practical evaluation tailored dynamically to the job guidelines. This prevents skills inflation and ensures code/legal parities remain genuine."
+                },
+                {
+                  q: "How are data deletion requests handled under Kenya's Data Protection Act (KDPA)?",
+                  a: "In accordance with Section 40 of Kenya's Data Protection Act, job seekers can permanently request complete data erasure. Once requested, all files, profiles, AI matching ratings, and audit records are immediately purged."
+                },
+                {
+                  q: "What are the automated subscription limit bounds?",
+                  a: "The Seasonal Pack handles up to 25 applications per job role. The popular Corporate Standard handles 70 applications per job role, while the Enterprise Premium supports unmetered candidate processing with cbk-compliant channels."
+                }
+              ].map((item, idx) => {
+                const isOpen = activeFaqIndex === idx;
+                return (
+                  <div 
+                    key={idx} 
+                    className="bg-white border border-slate-200 hover:border-blue-200 rounded-xl overflow-hidden transition-all duration-300"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setActiveFaqIndex(isOpen ? null : idx)}
+                      className="w-full text-left p-4.5 font-bold text-slate-850 hover:text-blue-600 flex items-center justify-between gap-4 text-xs select-none transition-colors"
+                    >
+                      <span className="flex items-center gap-2">
+                        <HelpCircle size={15} className="text-blue-500 shrink-0" />
+                        {item.q}
+                      </span>
+                      {isOpen ? (
+                        <ChevronUp size={16} className="text-[#D4AF37] shrink-0" />
+                      ) : (
+                        <ChevronDown size={16} className="text-slate-400 shrink-0" />
+                      )}
+                    </button>
+                    {isOpen && (
+                      <div className="px-4.5 pb-4.5 text-[11px] text-slate-500 leading-relaxed font-light bg-slate-50/50 border-t border-slate-100 animate-fade-in whitespace-pre-line">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </section>
 
         </div>
